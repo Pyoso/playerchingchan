@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9ec">
+  <title>MY COURTSIDE — 동물의 숲 풍 선수 스튜디오</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        🏀
+        <span>
+          <b>MY COURTSIDE</b>
+          <small>VILLAGER PLAYER STUDIO</small>
+        </span>
+      </div>
+      <span class="pill">🍃 VILLAGER STUDIO</span>
+    </header>
+
+    <main>
+      <section id="customScreen" class="screen">
+        <div class="heading">
+          <span class="eyebrow">STEP 01 · CREATE A PLAYER</span>
+          <h1>좋아하는 선수를<br><em>만들어 봐!</em></h1>
+          <p>경기에서 활약한 선수를 귀엽게 꾸미고 직접 쓰담쓰담 칭찬해 줘!</p>
+        </div>
+
+        <div class="studio">
+          <div class="preview">
+            <div class="preview-top">
+              <span>PLAYER PREVIEW</span>
+              <span>✦ LIVE</span>
+            </div>
+            <div class="avatar-stage" id="avatarStage">
+              <div class="studio-window"></div>
+              <div class="studio-plant">🌿</div>
+              <div class="villager" id="previewAvatar">
+                <div class="v-head">
+                  <div class="v-hair-back"></div>
+                  <div class="v-hair-top"></div>
+                  <div class="v-fringe"></div>
+                  <div class="v-brows"><i></i><i></i></div>
+                  <div class="v-eyes"><i></i><i></i></div>
+                  <div class="v-blush"><i></i><i></i></div>
+                  <div class="v-nose"></div>
+                  <div class="v-mouth"></div>
+                  <div class="v-freckles-marks" aria-hidden="true"></div>
+                  <div class="v-mole-mark" aria-hidden="true"></div>
+                  <div class="v-ears"><i></i><i></i></div>
+                </div>
+                <div class="v-neck"></div>
+                <div class="v-torso">
+                  <div class="v-collar"></div>
+                  <div class="v-name">홍길동</div>
+                  <div class="v-number">0</div>
+                </div>
+                <div class="v-arm left"><div class="v-hand"></div></div>
+                <div class="v-arm right"><div class="v-hand"></div></div>
+              </div>
+              <div class="preview-label" id="previewLabel">홍길동 · #0</div>
+            </div>
+            <div class="preview-foot">
+              <span>포근한 나만의 농구 주민 아바타</span>
+              <span>🍃</span>
+            </div>
+          </div>
+
+          <div class="editor">
+            <div class="editor-title">
+              <div>
+                <span class="eyebrow">CREATE YOUR PLAYER</span>
+                <h2>캐릭터 편집</h2>
+              </div>
+              <button type="button" id="randomize" class="soft-btn">🎲 랜덤</button>
+            </div>
+
+            <label class="name-input">
+              선수 이름 <small>유니폼 오른쪽 가슴 이름표에 표시돼요</small>
+              <input id="playerName" maxlength="18" value="홍길동" placeholder="좋아하는 선수 이름">
+            </label>
+
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab active" data-tab="face" role="tab" aria-selected="true">얼굴</button>
+              <button type="button" class="tab" data-tab="hair" role="tab" aria-selected="false">헤어</button>
+              <button type="button" class="tab" data-tab="body" role="tab" aria-selected="false">체형</button>
+              <button type="button" class="tab" data-tab="uniform" role="tab" aria-selected="false">유니폼</button>
+              <button type="button" class="tab" data-tab="detail" role="tab" aria-selected="false">디테일</button>
+            </div>
+
+            <div id="panel-face" class="panel">
+              <div class="field">
+                <b>피부 톤</b>
+                <div class="swatches">
+                  <button type="button" class="swatch selected" data-prop="skin" data-value="#f2c6a5" style="--c:#f2c6a5" aria-label="밝은 피치"></button>
+                  <button type="button" class="swatch" data-prop="skin" data-value="#e4ad86" style="--c:#e4ad86" aria-label="웜 살구"></button>
+                  <button type="button" class="swatch" data-prop="skin" data-value="#c98760" style="--c:#c98760" aria-label="탠 브라운"></button>
+                  <button type="button" class="swatch" data-prop="skin" data-value="#985f43" style="--c:#985f43" aria-label="미디엄 브라운"></button>
+                  <button type="button" class="swatch" data-prop="skin" data-value="#70452f" style="--c:#70452f" aria-label="딥 브라운"></button>
+                </div>
+              </div>
+              <div class="field">
+                <b>얼굴형</b>
+                <div class="options">
+                  <button type="button" class="opt" data-prop="face" data-value="square">각진형</button>
+                  <button type="button" class="opt" data-prop="face" data-value="oval">계란형</button>
+                  <button type="button" class="opt selected" data-prop="face" data-value="round">둥근형</button>
+                  <button type="button" class="opt" data-prop="face" data-value="long">긴 얼굴</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>눈 모양</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="eyes" data-value="normal">기본</button>
+                  <button type="button" class="opt" data-prop="eyes" data-value="narrow">가늘게</button>
+                  <button type="button" class="opt" data-prop="eyes" data-value="round">둥글게</button>
+                  <button type="button" class="opt" data-prop="eyes" data-value="smile">웃는 눈</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>눈동자 컬러</b>
+                <div class="swatches">
+                  <button type="button" class="swatch selected" data-prop="iris" data-value="#49352e" style="--c:#49352e" aria-label="다크 브라운"></button>
+                  <button type="button" class="swatch" data-prop="iris" data-value="#263c50" style="--c:#263c50" aria-label="네이비"></button>
+                  <button type="button" class="swatch" data-prop="iris" data-value="#66834b" style="--c:#66834b" aria-label="올리브 그린"></button>
+                  <button type="button" class="swatch" data-prop="iris" data-value="#777b83" style="--c:#777b83" aria-label="애쉬 그레이"></button>
+                </div>
+              </div>
+              <div class="field">
+                <b>눈썹 모양</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="brows" data-value="straight">일자</button>
+                  <button type="button" class="opt" data-prop="brows" data-value="arched">아치형</button>
+                  <button type="button" class="opt" data-prop="brows" data-value="thick">두꺼운 눈썹</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>코 모양</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="nose" data-value="small">작은 코</button>
+                  <button type="button" class="opt" data-prop="nose" data-value="wide">넓은 코</button>
+                  <button type="button" class="opt" data-prop="nose" data-value="long">높고 긴 코</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>입 모양</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="mouth" data-value="neutral">기본</button>
+                  <button type="button" class="opt" data-prop="mouth" data-value="wide">넓은 입</button>
+                  <button type="button" class="opt" data-prop="mouth" data-value="smile">미소</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>얼굴 세부 조정</b>
+                <label class="slider-line">얼굴 너비 <input type="range" min="80" max="120" value="100" data-slider="faceWidth"><output>100</output></label>
+                <label class="slider-line">턱 너비 <input type="range" min="80" max="120" value="100" data-slider="jaw"><output>100</output></label>
+                <label class="slider-line">눈 사이 간격 <input type="range" min="70" max="135" value="100" data-slider="eyeGap"><output>100</output></label>
+                <label class="slider-line">눈 크기 <input type="range" min="75" max="130" value="100" data-slider="eyeSize"><output>100</output></label>
+              </div>
+            </div>
+
+            <div id="panel-hair" class="panel" hidden>
+              <div class="field">
+                <b>헤어스타일</b>
+                <div class="options">
+                  <button type="button" class="opt" data-prop="hairStyle" data-value="bald">삭발</button>
+                  <button type="button" class="opt" data-prop="hairStyle" data-value="curly">곱슬</button>
+                  <button type="button" class="opt" data-prop="hairStyle" data-value="straight">생머리</button>
+                  <button type="button" class="opt selected" data-prop="hairStyle" data-value="sport">스포츠머리</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>헤어 컬러</b>
+                <div class="swatches">
+                  <button type="button" class="swatch" data-prop="hair" data-value="#29252a" style="--c:#29252a" aria-label="블랙"></button>
+                  <button type="button" class="swatch selected" data-prop="hair" data-value="#49352d" style="--c:#49352d" aria-label="다크 브라운"></button>
+                  <button type="button" class="swatch" data-prop="hair" data-value="#76523a" style="--c:#76523a" aria-label="체스트넛"></button>
+                  <button type="button" class="swatch" data-prop="hair" data-value="#b38a5d" style="--c:#b38a5d" aria-label="골드 브라운"></button>
+                  <button type="button" class="swatch" data-prop="hair" data-value="#d3c2a6" style="--c:#d3c2a6" aria-label="밀크 베이지"></button>
+                  <button type="button" class="swatch" data-prop="hair" data-value="#a1a4aa" style="--c:#a1a4aa" aria-label="실버"></button>
+                  <button type="button" class="swatch" data-prop="hair" data-value="#8a6a9e" style="--c:#8a6a9e" aria-label="라벤더"></button>
+                </div>
+              </div>
+              <div class="field">
+                <b>헤어 길이</b>
+                <label class="slider-line">길이 <input type="range" min="80" max="105" value="90" data-slider="hairLength"><output>90</output></label>
+              </div>
+            </div>
+
+            <div id="panel-body" class="panel" hidden>
+              <div class="field">
+                <b>체형</b>
+                <div class="options">
+                  <button type="button" class="opt" data-prop="build" data-value="slim">슬림</button>
+                  <button type="button" class="opt selected" data-prop="build" data-value="athletic">탄탄한 체형</button>
+                  <button type="button" class="opt" data-prop="build" data-value="muscular">근육질</button>
+                  <button type="button" class="opt" data-prop="build" data-value="broad">넓은 어깨</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>상체 비율</b>
+                <label class="slider-line">어깨 너비 <input type="range" min="80" max="130" value="100" data-slider="shoulders"><output>100</output></label>
+                <label class="slider-line">상체 크기 <input type="range" min="80" max="125" value="100" data-slider="torso"><output>100</output></label>
+                <label class="slider-line">팔 두께 <input type="range" min="75" max="130" value="100" data-slider="arms"><output>100</output></label>
+              </div>
+            </div>
+
+            <div id="panel-uniform" class="panel" hidden>
+              <div class="field">
+                <b>유니폼 색상</b>
+                <div class="swatches">
+                  <button type="button" class="swatch selected" title="라벤더" aria-label="라벤더" data-prop="jersey" data-value="#7565a8" style="--c:#7565a8"></button>
+                  <button type="button" class="swatch" title="핑크" aria-label="핑크" data-prop="jersey" data-value="#d96f8c" style="--c:#d96f8c"></button>
+                  <button type="button" class="swatch" title="스카이" aria-label="스카이" data-prop="jersey" data-value="#67a7cf" style="--c:#67a7cf"></button>
+                  <button type="button" class="swatch" title="네이비" aria-label="네이비" data-prop="jersey" data-value="#283b5b" style="--c:#283b5b"></button>
+                  <button type="button" class="swatch" title="골드" aria-label="골드" data-prop="jersey" data-value="#d2a044" style="--c:#d2a044"></button>
+                  <button type="button" class="swatch" title="그린" aria-label="그린" data-prop="jersey" data-value="#42836f" style="--c:#42836f"></button>
+                  <button type="button" class="swatch" title="화이트" aria-label="화이트" data-prop="jersey" data-value="#efeee8" style="--c:#efeee8"></button>
+                  <button type="button" class="swatch" title="블랙" aria-label="블랙" data-prop="jersey" data-value="#33333b" style="--c:#33333b"></button>
+                  <button type="button" class="swatch" title="레드" aria-label="레드" data-prop="jersey" data-value="#c84b54" style="--c:#c84b54"></button>
+                  <button type="button" class="swatch" title="버건디" aria-label="버건디" data-prop="jersey" data-value="#742f46" style="--c:#742f46"></button>
+                  <button type="button" class="swatch" title="오렌지" aria-label="오렌지" data-prop="jersey" data-value="#e47c3c" style="--c:#e47c3c"></button>
+                  <button type="button" class="swatch" title="옐로" aria-label="옐로" data-prop="jersey" data-value="#e8c84a" style="--c:#e8c84a"></button>
+                  <button type="button" class="swatch" title="민트" aria-label="민트" data-prop="jersey" data-value="#72bca7" style="--c:#72bca7"></button>
+                  <button type="button" class="swatch" title="에메랄드" aria-label="에메랄드" data-prop="jersey" data-value="#16745f" style="--c:#16745f"></button>
+                  <button type="button" class="swatch" title="코발트" aria-label="코발트" data-prop="jersey" data-value="#3159a8" style="--c:#3159a8"></button>
+                  <button type="button" class="swatch" title="퍼플" aria-label="퍼플" data-prop="jersey" data-value="#75418f" style="--c:#75418f"></button>
+                  <button type="button" class="swatch" title="베이비블루" aria-label="베이비블루" data-prop="jersey" data-value="#a8cde8" style="--c:#a8cde8"></button>
+                  <button type="button" class="swatch" title="코랄" aria-label="코랄" data-prop="jersey" data-value="#ed8b78" style="--c:#ed8b78"></button>
+                  <button type="button" class="swatch" title="브라운" aria-label="브라운" data-prop="jersey" data-value="#79543e" style="--c:#79543e"></button>
+                  <button type="button" class="swatch" title="차콜" aria-label="차콜" data-prop="jersey" data-value="#555b66" style="--c:#555b66"></button>
+                  <button type="button" class="swatch" title="실버" aria-label="실버" data-prop="jersey" data-value="#aeb5bf" style="--c:#aeb5bf"></button>
+                  <button type="button" class="swatch" title="크림" aria-label="크림" data-prop="jersey" data-value="#e8dfc8" style="--c:#e8dfc8"></button>
+                  <button type="button" class="swatch" title="라임" aria-label="라임" data-prop="jersey" data-value="#9bbd4c" style="--c:#9bbd4c"></button>
+                  <button type="button" class="swatch" title="스칼렛" aria-label="스칼렛" data-prop="jersey" data-value="#a92736" style="--c:#a92736"></button>
+                </div>
+                <label class="custom-color">직접 선택 <input id="jerseyCustom" type="color" value="#7565a8" aria-label="유니폼 색 직접 선택"></label>
+              </div>
+              <div class="field">
+                <b>유니폼 스타일</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="uniformStyle" data-value="classic">클래식</button>
+                  <button type="button" class="opt" data-prop="uniformStyle" data-value="stripe">사이드 라인</button>
+                  <button type="button" class="opt" data-prop="uniformStyle" data-value="light">라이트</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>등번호</b>
+                <div class="number-row">
+                  <button type="button" id="minus" aria-label="등번호 감소">−</button>
+                  <input id="numberInput" type="number" min="0" max="99" value="0" aria-label="등번호 입력">
+                  <button type="button" id="plus" aria-label="등번호 증가">＋</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-detail" class="panel" hidden>
+              <div class="field">
+                <b>볼터치</b>
+                <div class="options">
+                  <button type="button" class="opt" data-prop="blush" data-value="off">없음</button>
+                  <button type="button" class="opt selected" data-prop="blush" data-value="soft">은은하게</button>
+                  <button type="button" class="opt" data-prop="blush" data-value="rosy">발그레</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>말버릇</b>
+                <label class="name-input catchphrase-input">
+                  <small>말 끝마다 아바타가 이 말을 붙여요 (예: 때문에)</small>
+                  <input id="catchphraseInput" maxlength="10" value="" placeholder="예: 때문에">
+                </label>
+              </div>
+              <div class="field">
+                <b>표정</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="expression" data-value="neutral">무표정</button>
+                  <button type="button" class="opt" data-prop="expression" data-value="smile">미소</button>
+                  <button type="button" class="opt" data-prop="expression" data-value="cool">시크</button>
+                </div>
+              </div>
+              <div class="field">
+                <b>얼굴 특징</b>
+                <div class="options">
+                  <button type="button" class="opt selected" data-prop="freckles" data-value="off">없음</button>
+                  <button type="button" class="opt" data-prop="freckles" data-value="on">주근깨</button>
+                  <button type="button" class="opt" data-prop="freckles" data-value="mole">점</button>
+                </div>
+                <p class="mole-hint" id="moleHint" hidden>✦ 미리보기 얼굴을 클릭해 원하는 위치에 점을 찍어 봐!</p>
+              </div>
+            </div>
+
+            <div class="editor-bottom">
+              <span>✦ 설정은 자동 저장돼요</span>
+              <button type="button" id="reset">초기화</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="next-btn" id="finish">이 선수로 플레이하기 →</button>
+      </section>
+
+      <section id="playScreen" class="screen" hidden>
+        <div class="play-head">
+          <button type="button" id="back">← 선수 수정</button>
+          <div>
+            <b id="playName">홍길동</b>
+            <small>MY VILLAGER PLAYER ♡</small>
+          </div>
+          <span>♡ ♡ ♡</span>
+        </div>
+
+        <div class="playfield mode-pet" id="playfield">
+          <div class="room-deco">✦　♡　✦</div>
+
+          <div class="villager game-avatar" id="gameAvatar">
+            <div class="v-head">
+              <div class="v-hair-back"></div>
+              <div class="v-hair-top"></div>
+              <div class="v-fringe"></div>
+              <div class="v-brows"><i></i><i></i></div>
+              <div class="v-eyes"><i></i><i></i></div>
+              <div class="v-blush"><i></i><i></i></div>
+              <div class="v-nose"></div>
+              <div class="v-mouth"></div>
+              <div class="v-freckles-marks" aria-hidden="true"></div>
+                  <div class="v-mole-mark" aria-hidden="true"></div>
+                  <div class="v-ears"><i></i><i></i></div>
+              <div class="v-accessory"></div>
+            </div>
+            <div class="v-neck"></div>
+            <div class="v-torso">
+              <div class="v-collar"></div>
+              <div class="v-name">홍길동</div>
+              <div class="v-number">0</div>
+            </div>
+            <div class="v-arm left"><div class="v-hand"></div></div>
+            <div class="v-arm right"><div class="v-hand"></div></div>
+
+            <div class="hit-zones">
+              <button type="button" class="hit head-hit" data-part="head" aria-label="머리 쓰담기"></button>
+              <button type="button" class="hit cheek-hit" data-part="cheek" aria-label="볼 콕 찌르기"></button>
+              <button type="button" class="hit hand-hit-left" data-part="hand" aria-label="왼손 하이파이브"></button>
+              <button type="button" class="hit hand-hit-right" data-part="hand" aria-label="오른손 하이파이브"></button>
+            </div>
+          </div>
+
+          <div class="speech-panel" id="speechPanel">
+            <span class="speech-name" id="speechName">홍길동</span>
+            <p class="speech" id="speech">오늘 경기도 열심히 뛰고 왔어! 얼른 쓰담쓰담해 줘 ♡</p>
+          </div>
+
+          <div class="cursor" id="cursor">🖐🏻</div>
+        </div>
+
+        <div class="tools">
+          <p>어떤 손으로 교감할까?</p>
+          <div>
+            <button type="button" class="tool active" data-tool="pet">🖐️ <b>쓰담 손</b></button>
+            <button type="button" class="tool" data-tool="poke">👉 <b>볼콕 손</b></button>
+            <button type="button" class="tool" data-tool="highfive">✋ <b>하이파이브</b></button>
+          </div>
+          <small>손을 선택하고 캐릭터의 머리, 볼, 또는 손을 터치해 줘.</small>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
